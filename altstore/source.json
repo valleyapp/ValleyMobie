@@ -21,7 +21,7 @@
           "buildVersion": "4",
           "date": "2026-12-03",
           "downloadURL": "https://github.com/valleyapp/ValleyMobie/releases/download/0.0.4/VALLEY-0.0.4-.ipa",
-          "localizedDescription": "New About page, What people say, watched marks, YouTube button, Torbox cloud, more reliable sync, new search and library.",
+          "localizedDescription": "What's new in 0.0.4 • Redesigned About page: logo, app version, device info and clear cache. • New \"What people say\" section on title pages, with a source filter. • Title badges reordered: type, years, genres, runtime. • Green check mark on cards of watched movies and series. • Eye button to mark a title, season or episode as watched; it also updates automatically when you finish a whole series. •",
           "size": 19210143,
           "minOSVersion": "15.0"
         },
