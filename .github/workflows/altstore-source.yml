@@ -1,0 +1,64 @@
+# Every time a release with an .ipa is published, its version is added at the top of altstore/source.json,
+# so AltStore / SideStore show the update without editing the file by hand.
+name: Update AltStore source
+
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Add the release to source.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, re
+          repo = os.environ["REPO"]
+          tag = os.environ.get("TAG") or ""
+          api = f"repos/{repo}/releases/" + (f"tags/{tag}" if tag else "latest")
+          rel = json.loads(subprocess.check_output(["gh", "api", api]))
+          ipa = next((a for a in rel.get("assets", []) if a["name"].lower().endswith(".ipa")), None)
+          if not ipa:
+              print("no .ipa in this release, nothing to do"); raise SystemExit(0)
+          version = rel["tag_name"].lstrip("vV")
+          notes = re.sub(r"\s+", " ", re.sub(r"[#*`>]", "", rel.get("body") or "")).strip()[:400]
+          path = "altstore/source.json"
+          src = json.load(open(path, encoding="utf-8"))
+          app = src["apps"][0]
+          versions = [v for v in app.get("versions", []) if v.get("version") != version]
+          build = str(max([int(v.get("buildVersion", "0") or 0) for v in versions] + [0]) + 1)
+          versions.insert(0, {
+              "version": version,
+              "buildVersion": build,
+              "date": rel["published_at"][:10],
+              "downloadURL": ipa["browser_download_url"],
+              "localizedDescription": notes or f"VALLEY {version}",
+              "size": ipa["size"],
+              "minOSVersion": "15.0",
+          })
+          app["versions"] = versions
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(src, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("added", version, ipa["name"])
+          PY
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add altstore/source.json
+          git diff --cached --quiet || { git commit -m "AltStore source: ${{ github.event.release.tag_name || 'latest release' }}"; git push; }
