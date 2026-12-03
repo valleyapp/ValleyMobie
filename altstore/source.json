@@ -17,6 +17,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "0.0.4",
+          "buildVersion": "4",
+          "date": "2026-12-03",
+          "downloadURL": "https://github.com/valleyapp/ValleyMobie/releases/download/0.0.4/VALLEY-0.0.4-.ipa",
+          "localizedDescription": "New About page, What people say, watched marks, YouTube button, Torbox cloud, more reliable sync, new search and library.",
+          "size": 19210143,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.0.3",
           "buildVersion": "3",
           "date": "2026-11-22",
