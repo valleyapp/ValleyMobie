@@ -17,6 +17,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "0.0.5",
+          "buildVersion": "5",
+          "date": "2026-12-11",
+          "downloadURL": "https://github.com/valleyapp/ValleyMobie/releases/download/0.0.5/VALLEY-0.0.5-.ipa",
+          "localizedDescription": "New Update for VALLEY What's New Continue Watching Customization: Added new layout options, allowing you to customize the \"Continue Watching\" section with 3 different styles. Recommended Source: Added a suggested source when watching a movie or series—designed to provide the best quality for accurate subtitle syncing. Faster & Persistent Subtitle Sync: Subtitle syncing now takes only 5–7 seconds a",
+          "size": 32615095,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.0.4",
           "buildVersion": "4",
           "date": "2026-12-03",
