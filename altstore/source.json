@@ -17,6 +17,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "0.0.8",
+          "buildVersion": "8",
+          "date": "2026-12-18",
+          "downloadURL": "https://github.com/valleyapp/ValleyMobie/releases/download/0.0.8/VALLEY-0.0.8.ipa",
+          "localizedDescription": "Fixing a problem related to the version number and the appearance of the update continuously even when updating",
+          "size": 33227535,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.0.7",
           "buildVersion": "7",
           "date": "2026-12-18",
